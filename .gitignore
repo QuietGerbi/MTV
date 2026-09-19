@@ -1,0 +1,19 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Generated compiler artifacts
+out/
+build/
+*.class
+*.j
+*.jasmin
+
+# Spin/Promela build products; keep logs, trails and summaries
+bonus/spin/results/**/pan
+bonus/spin/results/**/*.c
+bonus/spin/results/**/*.h
