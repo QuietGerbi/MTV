@@ -1,0 +1,33 @@
+(* Funny HW2 subset + HW3 extensions (marked HW3). Keywords are case-sensitive. *)
+program       = function, { function } ;
+function      = "function", IDENT, parameters, [ "returns", parameters ],
+                { requires_clause | ensures_clause }, block ;
+parameters    = "(", [ parameter, { ",", parameter } ], ")" ;
+parameter     = IDENT, [ ":", type ] ;
+type          = IDENT, { "[", "]" } ;   (* HW3: любое число пар [] (int[][]); семантически IDENT обязан быть int или bool *)
+requires_clause = "requires", expression, [ ";" ] ;
+ensures_clause  = "ensures", expression, [ ";" ] ;
+block         = "{", { statement }, "}" ;
+statement     = block | var_stmt | assignment | if_stmt | while_stmt | assert_stmt | assume_stmt ;
+var_stmt      = "var", IDENT, [ ":", type ], [ "=", expression ], ";" ;   (* HW3 *)
+assignment    = lvalue, "=", expression, ";" ;
+lvalue        = IDENT, { "[", expression, "]" } ;
+if_stmt       = "if", "(", expression, ")", block, [ "else", block ] ;
+while_stmt    = "while", "(", expression, ")", block ;
+assert_stmt   = "assert", expression, ";" ;
+assume_stmt   = "assume", expression, ";" ;
+expression    = implication ;
+implication   = disjunction, [ "==>", implication ] ;
+disjunction   = conjunction, { "||", conjunction } ;
+conjunction   = comparison, { "&&", comparison } ;
+comparison    = sum, { ("==" | "!=" | "<" | "<=" | ">" | ">="), sum } ;
+sum           = product, { ("+" | "-"), product } ;
+product       = unary, { ("*" | "/" | "%"), unary } ;
+unary         = ("!" | "+" | "-"), unary | postfix ;
+postfix       = primary, { "[", expression, "]" | "(", [ arguments ], ")" } ;
+arguments     = expression, { ",", expression } ;
+primary       = IDENT | "length" | INT | "true" | "false" | "(", expression, ")" ;   (* HW3: length -- встроенная функция *)
+
+(* AST lowering rule: assignment to an indexed lvalue is translated into a
+   functional ArrayUpdate expression and assignment to the root identifier.
+   Example: a[i][j] = v becomes a = ArrayUpdate(a, i, ArrayUpdate(a[i], j, v)). *)
