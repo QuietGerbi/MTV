@@ -1,0 +1,30 @@
+graph funny_interference {
+  overlap=false;
+  subgraph cluster_add_one {
+    label="add_one";
+    "add_one_t1" [label="t1 / c1"];
+    "add_one_x$5" [label="x$5 / c1"];
+    "add_one_r$6" [label="r$6 / c1"];
+  }
+  subgraph cluster_sum_to {
+    label="sum_to";
+    "sum_to_t1" [label="t1 / c2"];
+    "sum_to_t2" [label="t2 / c3"];
+    "sum_to_n$7" [label="n$7 / c1"];
+    "sum_to_total$8" [label="total$8 / c2"];
+    "sum_to_i$9" [label="i$9 / c3"];
+    "sum_to_n$7" -- "sum_to_total$8";
+    "sum_to_n$7" -- "sum_to_t2";
+    "sum_to_n$7" -- "sum_to_t1";
+    "sum_to_n$7" -- "sum_to_i$9";
+    "sum_to_total$8" -- "sum_to_t2";
+    "sum_to_total$8" -- "sum_to_i$9";
+    "sum_to_i$9" -- "sum_to_t1";
+  }
+  subgraph cluster_choose {
+    label="choose";
+    "choose_t1" [label="t1 / c1"];
+    "choose_n$10" [label="n$10 / c1"];
+    "choose_r$11" [label="r$11 / c1"];
+  }
+}

@@ -1,0 +1,34 @@
+function add_one(x$5) returns (r$6) {
+  t1 = x$5 + 1
+  r$6 = t1
+  return r$6
+}
+
+function sum_to(n$7) returns (total$8) {
+  i$9 = 0
+  total$8 = 0
+  L1:
+  if i$9 < n$7 goto L2
+  goto L3
+  L2:
+  t1 = total$8 + i$9
+  total$8 = t1
+  t2 = i$9 + 1
+  i$9 = t2
+  goto L1
+  L3:
+  return total$8
+}
+
+function choose(n$10) returns (r$11) {
+  if n$10 > 0 goto L4
+  goto L5
+  L4:
+  t1 = call @add_one$2, 1 (n$10)
+  r$11 = t1
+  goto L6
+  L5:
+  r$11 = 0
+  L6:
+  return r$11
+}

@@ -1,0 +1,2 @@
+HW4 metrics (control flow, labels and return excluded from instruction count)
+f: instructions 7 -> 3; temporaries 4 -> 2; blocks 5 -> 5 (5 reachable after); colors 3 -> 2; spills 0

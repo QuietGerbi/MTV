@@ -1,0 +1,4 @@
+HW4 metrics (control flow, labels and return excluded from instruction count)
+add_one: instructions 2 -> 2; temporaries 1 -> 1; blocks 1 -> 1 (1 reachable after); colors 1 -> 1; spills 0
+sum_to: instructions 6 -> 6; temporaries 2 -> 2; blocks 5 -> 5 (5 reachable after); colors 3 -> 3; spills 0
+choose: instructions 3 -> 3; temporaries 1 -> 1; blocks 5 -> 5 (5 reachable after); colors 1 -> 1; spills 0

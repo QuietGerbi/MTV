@@ -1,0 +1,12 @@
+function f(x$3) returns (r$4) {
+  t3 = x$3 + 6
+  t4 = t3 + 6
+  r$4 = t4
+  if x$3 > 0 goto L1
+  goto L2
+  L1:
+  goto L3
+  L2:
+  L3:
+  return r$4
+}

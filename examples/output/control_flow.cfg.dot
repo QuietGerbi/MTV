@@ -1,0 +1,33 @@
+digraph funny_cfg {
+  compound=true;
+  subgraph cluster_add_one {
+    label="add_one";
+    add_one_B1 [shape=box,label="B1\lt1 = x$5 + 1\lr$6 = t1\lreturn r$6"];
+  }
+  subgraph cluster_sum_to {
+    label="sum_to";
+    sum_to_B1 [shape=box,label="B1\li$9 = 0\ltotal$8 = 0"];
+    sum_to_B2 [shape=box,label="B2\lL1:\lif i$9 < n$7 goto L2"];
+    sum_to_B3 [shape=box,label="B3\lgoto L3"];
+    sum_to_B4 [shape=box,label="B4\lL2:\lt1 = total$8 + i$9\ltotal$8 = t1\lt2 = i$9 + 1\li$9 = t2\lgoto L1"];
+    sum_to_B5 [shape=box,label="B5\lL3:\lreturn total$8"];
+    sum_to_B1 -> sum_to_B2;
+    sum_to_B2 -> sum_to_B3;
+    sum_to_B2 -> sum_to_B4;
+    sum_to_B3 -> sum_to_B5;
+    sum_to_B4 -> sum_to_B2;
+  }
+  subgraph cluster_choose {
+    label="choose";
+    choose_B1 [shape=box,label="B1\lif n$10 > 0 goto L4"];
+    choose_B2 [shape=box,label="B2\lgoto L5"];
+    choose_B3 [shape=box,label="B3\lL4:\lt1 = call @add_one$2, 1 (n$10)\lr$11 = t1\lgoto L6"];
+    choose_B4 [shape=box,label="B4\lL5:\lr$11 = 0"];
+    choose_B5 [shape=box,label="B5\lL6:\lreturn r$11"];
+    choose_B1 -> choose_B2;
+    choose_B1 -> choose_B3;
+    choose_B2 -> choose_B4;
+    choose_B3 -> choose_B5;
+    choose_B4 -> choose_B5;
+  }
+}

@@ -1,0 +1,24 @@
+graph funny_interference {
+  overlap=false;
+  subgraph cluster_f {
+    label="f";
+    "f_t1" [label="t1 / c2"];
+    "f_t2" [label="t2 / c3"];
+    "f_t3" [label="t3 / c2"];
+    "f_t4" [label="t4 / c2"];
+    "f_x$3" [label="x$3 / c1"];
+    "f_r$4" [label="r$4 / c2"];
+    "f_a$5" [label="a$5 / c2"];
+    "f_b$6" [label="b$6 / c3"];
+    "f_x$3" -- "f_a$5";
+    "f_x$3" -- "f_r$4";
+    "f_x$3" -- "f_t2";
+    "f_x$3" -- "f_t3";
+    "f_x$3" -- "f_t4";
+    "f_x$3" -- "f_t1";
+    "f_x$3" -- "f_b$6";
+    "f_b$6" -- "f_a$5";
+    "f_b$6" -- "f_t3";
+    "f_a$5" -- "f_t2";
+  }
+}

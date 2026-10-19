@@ -1,0 +1,13 @@
+graph funny_interference {
+  overlap=false;
+  subgraph cluster_f {
+    label="f";
+    "f_t3" [label="t3 / c2"];
+    "f_t4" [label="t4 / c2"];
+    "f_x$3" [label="x$3 / c1"];
+    "f_r$4" [label="r$4 / c2"];
+    "f_x$3" -- "f_t4";
+    "f_x$3" -- "f_r$4";
+    "f_x$3" -- "f_t3";
+  }
+}

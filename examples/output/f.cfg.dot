@@ -1,0 +1,13 @@
+digraph cfg_f {
+  rankdir=TB;
+  B1 [shape=box,label="B1\lt3 = x$3 + 6\lt4 = t3 + 6\lr$4 = t4\lif x$3 > 0 goto L1"];
+  B2 [shape=box,label="B2\lgoto L2"];
+  B3 [shape=box,label="B3\lL1:\lgoto L3"];
+  B4 [shape=box,label="B4\lL2:"];
+  B5 [shape=box,label="B5\lL3:\lreturn r$4"];
+  B1 -> B2;
+  B1 -> B3;
+  B2 -> B4;
+  B3 -> B5;
+  B4 -> B5;
+}

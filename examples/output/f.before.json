@@ -1,0 +1,313 @@
+{
+  "format": "funny-tac-v1",
+  "functions": [
+    {
+      "name": "f",
+      "symbol": 2,
+      "params": [
+        {
+          "kind": "var",
+          "value": 3,
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "var",
+          "value": 4,
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "instructions": [
+        {
+          "opcode": "binop",
+          "dest": {
+            "kind": "temp",
+            "value": 1,
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 2,
+              "type": "int"
+            },
+            {
+              "kind": "const",
+              "value": 3,
+              "type": "int"
+            }
+          ],
+          "operator": "*",
+          "target": null,
+          "callee": null,
+          "line": 2,
+          "column": 18
+        },
+        {
+          "opcode": "copy",
+          "dest": {
+            "kind": "var",
+            "value": 5,
+            "name": "a",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": 1,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "callee": null,
+          "line": 2,
+          "column": 5
+        },
+        {
+          "opcode": "binop",
+          "dest": {
+            "kind": "temp",
+            "value": 2,
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "value": 5,
+              "name": "a",
+              "type": "int"
+            },
+            {
+              "kind": "const",
+              "value": 1,
+              "type": "int"
+            }
+          ],
+          "operator": "*",
+          "target": null,
+          "callee": null,
+          "line": 3,
+          "column": 18
+        },
+        {
+          "opcode": "copy",
+          "dest": {
+            "kind": "var",
+            "value": 6,
+            "name": "b",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": 2,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "callee": null,
+          "line": 3,
+          "column": 5
+        },
+        {
+          "opcode": "binop",
+          "dest": {
+            "kind": "temp",
+            "value": 3,
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "value": 3,
+              "name": "x",
+              "type": "int"
+            },
+            {
+              "kind": "var",
+              "value": 5,
+              "name": "a",
+              "type": "int"
+            }
+          ],
+          "operator": "+",
+          "target": null,
+          "callee": null,
+          "line": 4,
+          "column": 9
+        },
+        {
+          "opcode": "binop",
+          "dest": {
+            "kind": "temp",
+            "value": 4,
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": 3,
+              "type": "int"
+            },
+            {
+              "kind": "var",
+              "value": 6,
+              "name": "b",
+              "type": "int"
+            }
+          ],
+          "operator": "+",
+          "target": null,
+          "callee": null,
+          "line": 4,
+          "column": 9
+        },
+        {
+          "opcode": "copy",
+          "dest": {
+            "kind": "var",
+            "value": 4,
+            "name": "r",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": 4,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "callee": null,
+          "line": 4,
+          "column": 5
+        },
+        {
+          "opcode": "cond",
+          "dest": null,
+          "args": [
+            {
+              "kind": "var",
+              "value": 3,
+              "name": "x",
+              "type": "int"
+            },
+            {
+              "kind": "const",
+              "value": 0,
+              "type": "int"
+            }
+          ],
+          "operator": ">",
+          "target": "L1",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "goto",
+          "dest": null,
+          "args": [],
+          "operator": null,
+          "target": "L2",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "label",
+          "dest": null,
+          "args": [],
+          "operator": null,
+          "target": "L1",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "goto",
+          "dest": null,
+          "args": [],
+          "operator": null,
+          "target": "L3",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "label",
+          "dest": null,
+          "args": [],
+          "operator": null,
+          "target": "L2",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "label",
+          "dest": null,
+          "args": [],
+          "operator": null,
+          "target": "L3",
+          "callee": null,
+          "line": 5,
+          "column": 5
+        },
+        {
+          "opcode": "return",
+          "dest": null,
+          "args": [
+            {
+              "kind": "var",
+              "value": 4,
+              "name": "r",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "callee": null,
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "symbols": [
+        {
+          "id": 3,
+          "name": "x",
+          "kind": "param",
+          "operand": "x$3",
+          "type": "int"
+        },
+        {
+          "id": 4,
+          "name": "r",
+          "kind": "return",
+          "operand": "r$4",
+          "type": "int"
+        },
+        {
+          "id": 5,
+          "name": "a",
+          "kind": "local",
+          "operand": "a$5",
+          "type": "int"
+        },
+        {
+          "id": 6,
+          "name": "b",
+          "kind": "local",
+          "operand": "b$6",
+          "type": "int"
+        }
+      ]
+    }
+  ]
+}
