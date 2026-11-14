@@ -1,0 +1,44 @@
+0: Claim p_message_accounting (2), from state 6
+  1: proc  0 (p_message_accounting)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:30 (state 6) trans {48,1} [(1)]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  2: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 12) trans {0,16} [(((sent<3)&&(in_flight<2)))]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  3: proc  0 (p_message_accounting)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:30 (state 6) trans {48,1} [(1)]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  4: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:19 (state 2) trans {1,17} [sent = (sent+1)]
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+depth 5: Claim p_message_accounting (2), state 6 (line 30)
+pan:1: assertion violated  !( !((sent==((received+dropped)+in_flight)))) (at depth 5)
+spin: trail ends after 5 steps
+#processes 2:
+  5:	proc 0 (p_message_accounting)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:30 (state  6) (invalid end state)
+		(!((sent==((received+dropped)+in_flight))))
+		(1)
+  5:	proc 1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:20 (state  3) (invalid end state)
+		in_flight = (in_flight+1)
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0

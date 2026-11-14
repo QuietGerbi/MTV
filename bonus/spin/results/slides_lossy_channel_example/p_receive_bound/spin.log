@@ -1,0 +1,44 @@
+pan: ltl formula p_receive_bound
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p_receive_bound)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 36 byte, depth reached 29, errors: 0
+       74 states, stored
+       75 states, matched
+      149 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.005	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.284	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype LossyChannel
+	/Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:27, state 18, "-end-"
+	(1 of 18 states)
+unreached in claim p_receive_bound
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds
+ltl p_sent_bound: [] ((sent<=3))
+ltl p_receive_bound: [] ((received<=sent))
+ltl p_capacity_bound: [] ((in_flight<=2))
+ltl p_message_accounting: [] ((sent==((received+dropped)+in_flight)))
+ltl p_delivery_response: [] ((! ((sent==3))) || (<> ((received==3))))
+ltl p_eventual_completion: <> ((received==3))
+  the model contains 6 never claims: p_eventual_completion, p_delivery_response, p_message_accounting, p_capacity_bound, p_receive_bound, p_sent_bound
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N p_sent_bound)
+  or use e.g.: spin -search -ltl p_sent_bound /Users/hulio_barbaris/Documents/\321\203\321\207\320\265\320\261\320\260/\320\274\320\276\320\265/\320\262\321\203\320\267/3 \320\272\321\203\321\200\321\201/\320\274\321\202\320\262/hw5_temporal_mc/model/lossy_channel.pml

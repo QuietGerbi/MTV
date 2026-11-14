@@ -1,0 +1,97 @@
+0: Claim p_request_response (1), from state 5
+  1: proc  0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:30 (state 5) trans {50,1} [(1)]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	4
+	bit    req_seen:	0
+  2: proc  1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:18 (state 15) trans {0,14} [((state==s0))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	4
+	bit    req_seen:	0
+  3: proc  0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:30 (state 5) trans {50,1} [(1)]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	4
+	bit    req_seen:	0
+  4: proc  1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:19 (state 4) trans {1,15} [state = s1]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+depth 5: Claim p_request_response (1), state 5 (line 30)
+  5: proc  0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:30 (state 5) trans {48,5} [((!(!((state==s1)))&&!((state==s2))))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+  6: proc  1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:18 (state 15) trans {4,16} [((state==s1))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+<<<<<START OF CYCLE>>>>>
+depth 7: Claim p_request_response (1), state 10 (line 35)
+  7: proc  0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:35 (state 10) trans {55,6} [(!((state==s2)))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+  8: proc  1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:21 (state 6) trans {5,17} [state = s1]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+  9: proc  0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:35 (state 10) trans {55,6} [(!((state==s2)))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+ 10: proc  1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:18 (state 15) trans {4,16} [((state==s1))]
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1
+spin: trail ends after 10 steps
+#processes 2:
+ 10:	proc 0 (p_request_response)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:35 (state 10) (invalid end state)
+		(!((state==s2)))
+ 10:	proc 1 (RequestResponse)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/request_response.pml:21 (state  6) (invalid end state)
+		state = s1
+global vars:
+	mtype  s0:	4
+	mtype  s1:	3
+	mtype  s2:	2
+	mtype  s3:	1
+	mtype  state:	3
+	bit    req_seen:	1

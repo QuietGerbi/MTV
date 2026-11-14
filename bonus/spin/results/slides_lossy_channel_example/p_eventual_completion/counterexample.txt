@@ -1,0 +1,215 @@
+0: Claim p_eventual_completion (0), from state 3
+depth 1: Claim p_eventual_completion (0), state 3 (line 51)
+  1: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  2: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {0,16} [(((sent<3)&&(in_flight<2)))]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  3: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	0
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	0
+	bit    loss:	0
+  4: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:19 (state 4) trans {1,17} [sent = (sent+1)]
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+  5: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+  6: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {0,16} [(((sent<3)&&(in_flight<2)))]
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+  7: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	1
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+  8: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:19 (state 4) trans {1,17} [sent = (sent+1)]
+global vars:
+	byte   sent:	2
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+  9: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	2
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 10: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {4,18} [(((in_flight>0)&&!(loss)))]
+global vars:
+	byte   sent:	2
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 11: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	2
+	byte   received:	0
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 12: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:21 (state 8) trans {5,19} [received = (received+1)]
+global vars:
+	byte   sent:	2
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 13: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	2
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 14: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {0,16} [(((sent<3)&&(in_flight<2)))]
+global vars:
+	byte   sent:	2
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 15: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	2
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 16: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:19 (state 4) trans {1,17} [sent = (sent+1)]
+global vars:
+	byte   sent:	3
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 17: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 18: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {4,18} [(((in_flight>0)&&!(loss)))]
+global vars:
+	byte   sent:	3
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 19: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	1
+	byte   dropped:	0
+	byte   in_flight:	2
+	bit    loss:	0
+ 20: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:21 (state 8) trans {5,19} [received = (received+1)]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 21: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	0
+ 22: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {12,22} [loss = 1]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	1
+ 23: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	1
+ 24: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {8,20} [(((in_flight>0)&&loss))]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	1
+ 25: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	0
+	byte   in_flight:	1
+	bit    loss:	1
+ 26: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:23 (state 12) trans {9,21} [dropped = (dropped+1)]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	1
+	byte   in_flight:	0
+	bit    loss:	1
+<<<<<START OF CYCLE>>>>>
+ 27: proc  0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state 3) trans {71,3} [(!((received==3)))]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	1
+	byte   in_flight:	0
+	bit    loss:	1
+ 28: proc  1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) trans {12,22} [loss = 1]
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	1
+	byte   in_flight:	0
+	bit    loss:	1
+spin: trail ends after 28 steps
+#processes 2:
+ 28:	proc 0 (p_eventual_completion)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:51 (state  3) (invalid end state)
+		(!((received==3)))
+ 28:	proc 1 (LossyChannel)  /Users/hulio_barbaris/Documents/учеба/мое/вуз/3 курс/мтв/hw5_temporal_mc/model/lossy_channel.pml:18 (state 15) (invalid end state)
+		(((sent<3)&&(in_flight<2)))
+		(((in_flight>0)&&!(loss)))
+		(((in_flight>0)&&loss))
+		loss = 1
+		loss = 0
+global vars:
+	byte   sent:	3
+	byte   received:	2
+	byte   dropped:	1
+	byte   in_flight:	0
+	bit    loss:	1
