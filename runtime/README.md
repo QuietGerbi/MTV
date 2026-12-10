@@ -1,23 +1,13 @@
 # Funny runtime
 
-Value representation shared by generated JVM code.
+- `ImmutableIntArray` — `int[]` and `bool[]` (0/1).
+- `ImmutableArray` — nested arrays.
+- `FunnyRuntime` — parsing and printing values in the generated `main`.
 
-- `ImmutableIntArray.java` — immutable `int[]` with `length`, `get` and
-  functional `update`. Index errors are reported by the JVM as
-  `ArrayIndexOutOfBoundsException`.
-- Multiple return values are represented as `int[]` (one element per Funny
-  result).
-
-Build the runtime jar from the repository root:
+`make runtime` builds `build/funny-runtime.jar` (Java 8 target); `compile`
+builds it on demand and copies it next to the class:
 
 ```bash
-mkdir -p build
-javac -d build runtime/ImmutableIntArray.java
-jar --create --file build/funny-runtime.jar -C build ImmutableIntArray.class
-```
-
-Generated classes are intended to be run as:
-
-```bash
-java -cp ".:build/funny-runtime.jar" Main
+python3 -m funnyc.cli compile examples/arrays.fun -o out --entry change
+cd out && java -cp ".:funny-runtime.jar" Arrays "[4,5]"
 ```

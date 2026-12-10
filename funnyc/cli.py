@@ -1,31 +1,17 @@
-"""Unified command-line interface for the Funny compiler.
-
-    python3 -m funnyc.cli lexer ...   # DFA construction, tests, tokenization
-    python3 -m funnyc.cli tokens FILE # token dump
-    python3 -m funnyc.cli ast FILE    # syntax-only AST
-    python3 -m funnyc.cli sema FILE   # annotated AST + semantic diagnostics
-    python3 -m funnyc.cli ir FILE ... # TAC, CFG and optimizations
-
-The `compile` and `run` commands belong to the final stage and are not
-implemented yet.
-"""
+"""Unified command-line interface for the Funny compiler."""
 import sys
 
 
 USAGE = """usage: python3 -m funnyc.cli <command> [options]
 
 commands:
-  lexer   build the DFA, run lexer tests, export tables, tokenize a file
-  tokens  alias for: lexer tokenize FILE
-  ast     print the parsed AST
-  sema    run semantic analysis and print the annotated AST / errors
-  ir      lower the AST to TAC, build CFG and run optimizations
-
-examples:
-  python3 -m funnyc.cli lexer all
-  python3 -m funnyc.cli ast examples/arrays.fun --format tree
-  python3 -m funnyc.cli sema tests/sema/negative/n13_params.fun --format errors
-  python3 -m funnyc.cli ir examples/f.src --opt=const,algebraic,dce --metrics
+  lexer    build the DFA, run lexer tests, export tables, tokenize a file
+  tokens   alias for: lexer tokenize FILE
+  ast      print the parsed AST
+  sema     run semantic analysis and print the annotated AST / errors
+  ir       lower the AST to TAC, build CFG and run optimizations
+  compile  FILE -o DIR : produce a .class file and funny-runtime.jar
+  run      FILE [args] : compile to a temporary directory and run on the JVM
 """
 
 
@@ -48,9 +34,8 @@ def main(argv=None):
     elif command in ("ir", "opt"):
         from funnyc.ir.cli import main as run
     elif command in ("compile", "run"):
-        print("error: '%s' is part of the final stage and is not implemented yet" % command,
-              file=sys.stderr)
-        return 2
+        from funnyc.codegen.cli import main as run
+        rest = [command] + rest
     else:
         print("error: unknown command '%s'\n" % command, file=sys.stderr)
         print(USAGE, end="", file=sys.stderr)
