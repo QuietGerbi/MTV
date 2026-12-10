@@ -14,10 +14,12 @@ def run_test_cases(dfa, cases):
     for case in cases:
         tokens, errors = tokenize(dfa, case["input"])
         got_tokens = [list(t.to_tuple()) for t in tokens]
-        got_error_positions = [pos for pos, _ in errors]
+        # errors are now (line, column, char) - use (line, column) for comparison
+        got_error_positions = [(line, col) for line, col, _ in errors]
 
         ok_tokens = got_tokens == case["expected_tokens"]
-        ok_errors = got_error_positions == case["expected_error_positions"]
+        ok_errors = got_error_positions == case["expected_error_positions"] or \
+                    [list(p) for p in got_error_positions] == case["expected_error_positions"]
         ok = ok_tokens and ok_errors
         if ok:
             n_pass += 1

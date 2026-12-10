@@ -187,25 +187,25 @@
     "name": "non_ascii_hits_trap",
     "input": "x = ф;",
     "expected_tokens": [["IDENT", "x"], ["ASSIGN", "="], ["SEMI", ";"]],
-    "expected_error_positions": [4]
+    "expected_error_positions": [[1, 5]]
   },
   {
     "name": "non_ascii_emoji",
     "input": "y🙂",
     "expected_tokens": [["IDENT", "y"]],
-    "expected_error_positions": [1]
+    "expected_error_positions": [[1, 2]]
   },
   {
     "name": "unknown_symbol_at",
     "input": "a @ b",
     "expected_tokens": [["IDENT", "a"], ["IDENT", "b"]],
-    "expected_error_positions": [2]
+    "expected_error_positions": [[1, 3]]
   },
   {
     "name": "unknown_symbol_dollar_and_backtick",
     "input": "$x`",
     "expected_tokens": [["IDENT", "x"]],
-    "expected_error_positions": [0, 2]
+    "expected_error_positions": [[1, 1], [1, 3]]
   },
   {
     "name": "invariant_keyword_and_length",

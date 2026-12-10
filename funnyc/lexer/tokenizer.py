@@ -12,14 +12,16 @@ _ALPHABET_SET = set(ALPHABET)
 
 
 class Token:
-    def __init__(self, type_, lexeme, start, end):
+    def __init__(self, type_, lexeme, start, end, line, column):
         self.type = type_
         self.lexeme = lexeme
         self.start = start
         self.end = end
+        self.line = line
+        self.column = column
 
     def __repr__(self):
-        return "Token(%s, %r, %d:%d)" % (self.type, self.lexeme, self.start, self.end)
+        return "Token(%s, %r, %d:%d)" % (self.type, self.lexeme, self.line, self.column)
 
     def to_tuple(self):
         return (self.type, self.lexeme)
@@ -30,6 +32,19 @@ class LexError(Exception):
         self.position = position
         self.char = char
         super().__init__("Lexical error at position %d: unexpected char %r" % (position, char))
+
+
+def _pos_from_offset(text, offset):
+    """Преобразовать смещение в (line, column), 1-based."""
+    line = 1
+    column = 1
+    for i, ch in enumerate(text[:offset]):
+        if ch == '\n':
+            line += 1
+            column = 1
+        else:
+            column += 1
+    return line, column
 
 
 def tokenize(dfa, text, include_skipped=False):
@@ -49,7 +64,8 @@ def tokenize(dfa, text, include_skipped=False):
     while i < n:
         ch0 = text[i]
         if ch0 not in _ALPHABET_SET:
-            errors.append((i, ch0))
+            line, column = _pos_from_offset(text, i)
+            errors.append((line, column, ch0))
             i += 1
             continue
 
@@ -67,12 +83,14 @@ def tokenize(dfa, text, include_skipped=False):
                 last_accept_label = dfa.accepts[state]
 
         if last_accept_pos is None:
-            errors.append((i, ch0))
+            line, column = _pos_from_offset(text, i)
+            errors.append((line, column, ch0))
             i += 1
             continue
 
         lexeme = text[i:last_accept_pos]
-        tok = Token(last_accept_label, lexeme, i, last_accept_pos)
+        line, column = _pos_from_offset(text, i)
+        tok = Token(last_accept_label, lexeme, i, last_accept_pos, line, column)
         if last_accept_label not in SKIP_TOKENS or include_skipped:
             tokens.append(tok)
         i = last_accept_pos

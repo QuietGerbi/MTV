@@ -1,0 +1,626 @@
+[
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 1,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "add_one",
+    "line": 1,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 1,
+    "column": 17
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "x",
+    "line": 1,
+    "column": 18
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 1,
+    "column": 19
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 1,
+    "column": 21
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 1,
+    "column": 24
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 1,
+    "column": 26
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 1,
+    "column": 34
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 1,
+    "column": 35
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 1,
+    "column": 36
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 1,
+    "column": 38
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 1,
+    "column": 41
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 1,
+    "column": 43
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 2,
+    "column": 5
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 2,
+    "column": 7
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "x",
+    "line": 2,
+    "column": 9
+  },
+  {
+    "type": "PLUS",
+    "lexeme": "+",
+    "line": 2,
+    "column": 11
+  },
+  {
+    "type": "INT",
+    "lexeme": "1",
+    "line": 2,
+    "column": 13
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 2,
+    "column": 14
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 3,
+    "column": 1
+  },
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 5,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "sum_to",
+    "line": 5,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 5,
+    "column": 16
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "n",
+    "line": 5,
+    "column": 17
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 5,
+    "column": 18
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 5,
+    "column": 20
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 5,
+    "column": 23
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 5,
+    "column": 25
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 5,
+    "column": 33
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "total",
+    "line": 5,
+    "column": 34
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 5,
+    "column": 39
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 5,
+    "column": 41
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 5,
+    "column": 44
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 5,
+    "column": 46
+  },
+  {
+    "type": "KW_VAR",
+    "lexeme": "var",
+    "line": 6,
+    "column": 5
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "i",
+    "line": 6,
+    "column": 9
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 6,
+    "column": 10
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 6,
+    "column": 12
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 6,
+    "column": 16
+  },
+  {
+    "type": "INT",
+    "lexeme": "0",
+    "line": 6,
+    "column": 18
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 6,
+    "column": 19
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "total",
+    "line": 7,
+    "column": 5
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 7,
+    "column": 11
+  },
+  {
+    "type": "INT",
+    "lexeme": "0",
+    "line": 7,
+    "column": 13
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 7,
+    "column": 14
+  },
+  {
+    "type": "KW_WHILE",
+    "lexeme": "while",
+    "line": 8,
+    "column": 5
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 8,
+    "column": 11
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "i",
+    "line": 8,
+    "column": 12
+  },
+  {
+    "type": "LT",
+    "lexeme": "<",
+    "line": 8,
+    "column": 14
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "n",
+    "line": 8,
+    "column": 16
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 8,
+    "column": 17
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 8,
+    "column": 19
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "total",
+    "line": 9,
+    "column": 9
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 9,
+    "column": 15
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "total",
+    "line": 9,
+    "column": 17
+  },
+  {
+    "type": "PLUS",
+    "lexeme": "+",
+    "line": 9,
+    "column": 23
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "i",
+    "line": 9,
+    "column": 25
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 9,
+    "column": 26
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "i",
+    "line": 10,
+    "column": 9
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 10,
+    "column": 11
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "i",
+    "line": 10,
+    "column": 13
+  },
+  {
+    "type": "PLUS",
+    "lexeme": "+",
+    "line": 10,
+    "column": 15
+  },
+  {
+    "type": "INT",
+    "lexeme": "1",
+    "line": 10,
+    "column": 17
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 10,
+    "column": 18
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 11,
+    "column": 5
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 12,
+    "column": 1
+  },
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 14,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "choose",
+    "line": 14,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 14,
+    "column": 16
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "n",
+    "line": 14,
+    "column": 17
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 14,
+    "column": 18
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 14,
+    "column": 20
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 14,
+    "column": 23
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 14,
+    "column": 25
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 14,
+    "column": 33
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 14,
+    "column": 34
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 14,
+    "column": 35
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "int",
+    "line": 14,
+    "column": 37
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 14,
+    "column": 40
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 14,
+    "column": 42
+  },
+  {
+    "type": "KW_IF",
+    "lexeme": "if",
+    "line": 15,
+    "column": 5
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 15,
+    "column": 8
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "n",
+    "line": 15,
+    "column": 9
+  },
+  {
+    "type": "GT",
+    "lexeme": ">",
+    "line": 15,
+    "column": 11
+  },
+  {
+    "type": "INT",
+    "lexeme": "0",
+    "line": 15,
+    "column": 13
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 15,
+    "column": 14
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 15,
+    "column": 16
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 16,
+    "column": 9
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 16,
+    "column": 11
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "add_one",
+    "line": 16,
+    "column": 13
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 16,
+    "column": 20
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "n",
+    "line": 16,
+    "column": 21
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 16,
+    "column": 22
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 16,
+    "column": 23
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 17,
+    "column": 5
+  },
+  {
+    "type": "KW_ELSE",
+    "lexeme": "else",
+    "line": 17,
+    "column": 7
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 17,
+    "column": 12
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 18,
+    "column": 9
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 18,
+    "column": 11
+  },
+  {
+    "type": "INT",
+    "lexeme": "0",
+    "line": 18,
+    "column": 13
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 18,
+    "column": 14
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 19,
+    "column": 5
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 20,
+    "column": 1
+  }
+]

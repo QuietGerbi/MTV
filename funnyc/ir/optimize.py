@@ -8,6 +8,12 @@ OPTIMIZATIONS = ("const", "algebraic", "dce", "cse")
 _COMMUTATIVE = {"+", "*", "==", "!=", "&&", "||"}
 
 
+def wrap32(value):
+    """Свернуть целое в диапазон int32 (как на JVM: переполнение по модулю 2**32)."""
+    value &= 0xFFFFFFFF
+    return value - 0x100000000 if value >= 0x80000000 else value
+
+
 def optimize_program(program, enabled=()):
     unknown = set(enabled) - set(OPTIMIZATIONS)
     if unknown:
@@ -110,13 +116,14 @@ def _constant_condition(inst):
 
 def _evaluate(operator, left, right):
     try:
-        if operator == "+": return left + right, True
-        if operator == "-": return left - right, True
-        if operator == "*": return left * right, True
-        if operator == "/": return _trunc_div(left, right), right != 0
+        # Арифметика int32: переполнение сворачивается по модулю 2**32 (как на JVM).
+        if operator == "+": return wrap32(left + right), True
+        if operator == "-": return wrap32(left - right), True
+        if operator == "*": return wrap32(left * right), True
+        if operator == "/": return wrap32(_trunc_div(left, right)), right != 0
         if operator == "%":
             if right == 0: return None, False
-            return left - _trunc_div(left, right) * right, True
+            return wrap32(left - _trunc_div(left, right) * right), True
         if operator == "==": return left == right, True
         if operator == "!=": return left != right, True
         if operator == "<": return left < right, True
@@ -137,8 +144,8 @@ def _trunc_div(left, right):
 
 
 def _evaluate_unary(operator, value):
-    if operator == "-": return -value, True
-    if operator == "+": return +value, True
+    if operator == "-": return wrap32(-value), True
+    if operator == "+": return wrap32(+value), True
     if operator == "!": return not bool(value), True
     return None, False
 

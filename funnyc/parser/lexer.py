@@ -41,13 +41,11 @@ def tokenize_all(source: str) -> Tuple[List[Token], List[LexError]]:
     from funnyc.lexer.tokenizer import tokenize as dfa_tokenize
     raw_tokens, raw_errors = dfa_tokenize(_min_dfa(), source)
     errors = []
-    for pos, char in raw_errors:
-        line, column = _pos(source, pos)
+    for line, column, char in raw_errors:
         errors.append(LexError(f"лексическая ошибка: недопустимый символ {char!r}", line, column))
     out = []
     for t in raw_tokens:
-        line, column = _pos(source, t.start)
-        out.append(Token(t.type, t.lexeme, line, column, t.start))
+        out.append(Token(t.type, t.lexeme, t.line, t.column, t.start))
     line, column = _pos(source, len(source))
     out.append(Token("EOF", "", line, column, len(source)))
     return out, errors

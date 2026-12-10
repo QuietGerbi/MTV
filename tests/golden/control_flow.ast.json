@@ -1,0 +1,233 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "add_one",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Binary",
+              "operator": "+",
+              "left": {
+                "kind": "Name",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Int",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "sum_to",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "total",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "VarDecl",
+            "name": "i",
+            "type": "int",
+            "init": {
+              "kind": "Int",
+              "value": 0
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "total"
+            },
+            "value": {
+              "kind": "Int",
+              "value": 0
+            }
+          },
+          {
+            "kind": "While",
+            "condition": {
+              "kind": "Binary",
+              "operator": "<",
+              "left": {
+                "kind": "Name",
+                "name": "i"
+              },
+              "right": {
+                "kind": "Name",
+                "name": "n"
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Name",
+                    "name": "total"
+                  },
+                  "value": {
+                    "kind": "Binary",
+                    "operator": "+",
+                    "left": {
+                      "kind": "Name",
+                      "name": "total"
+                    },
+                    "right": {
+                      "kind": "Name",
+                      "name": "i"
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Name",
+                    "name": "i"
+                  },
+                  "value": {
+                    "kind": "Binary",
+                    "operator": "+",
+                    "left": {
+                      "kind": "Name",
+                      "name": "i"
+                    },
+                    "right": {
+                      "kind": "Int",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "choose",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "If",
+            "condition": {
+              "kind": "Binary",
+              "operator": ">",
+              "left": {
+                "kind": "Name",
+                "name": "n"
+              },
+              "right": {
+                "kind": "Int",
+                "value": 0
+              }
+            },
+            "then": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Name",
+                    "name": "r"
+                  },
+                  "value": {
+                    "kind": "Call",
+                    "function": {
+                      "kind": "Name",
+                      "name": "add_one"
+                    },
+                    "arguments": [
+                      {
+                        "kind": "Name",
+                        "name": "n"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "else": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Name",
+                    "name": "r"
+                  },
+                  "value": {
+                    "kind": "Int",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "first",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "a",
+          "type": "int[]"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Index",
+              "array": {
+                "kind": "Name",
+                "name": "a"
+              },
+              "index": {
+                "kind": "Int",
+                "value": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "change",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "a",
+          "type": "int[]"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int[]"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "VarDecl",
+            "name": "b",
+            "type": "int[]",
+            "init": {
+              "kind": "Name",
+              "name": "a"
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "b"
+            },
+            "value": {
+              "kind": "ArrayUpdate",
+              "array": {
+                "kind": "Name",
+                "name": "b"
+              },
+              "index": {
+                "kind": "Int",
+                "value": 0
+              },
+              "value": {
+                "kind": "Int",
+                "value": 9
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Name",
+              "name": "b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "size",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "a",
+          "type": "int[]"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Call",
+              "function": {
+                "kind": "Name",
+                "name": "length"
+              },
+              "arguments": [
+                {
+                  "kind": "Name",
+                  "name": "a"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

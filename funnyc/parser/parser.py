@@ -200,16 +200,26 @@ class Parser:
         if t:
             return self.var_decl(t)
         if self.cur.kind == "IDENT":
-            name_tok = self.advance()
-            target = self.mk("Name", name_tok, {"name": name_tok.value})
+            # Parse LHS: could be single target or comma-separated list for tuple assignment
+            targets = []
             while True:
-                lb = self.accept("[")
-                if not lb: break
-                idx = self.expression(); self.expect("]")
-                target = self.mk("Index", target, {"array": target, "index": idx}, op=lb)
+                name_tok = self.advance()
+                target = self.mk("Name", name_tok, {"name": name_tok.value})
+                while True:
+                    lb = self.accept("[")
+                    if not lb: break
+                    idx = self.expression(); self.expect("]")
+                    target = self.mk("Index", target, {"array": target, "index": idx}, op=lb)
+                targets.append(target)
+                if not self.accept(","):
+                    break
+                # Next iteration parses another target
             self.expect("=", what="'=' в присваивании")
             value = self.expression(); self.expect(";")
-            return self.lower_assignment(target, value)
+            if len(targets) == 1:
+                return self.lower_assignment(targets[0], value)
+            else:
+                return self.mk("TupleAssign", targets[0], {"targets": targets, "value": value})
         raise ParseError("ожидался оператор, блок, if, while, assert, assume или var", self.cur)
 
     def var_decl(self, start):
@@ -255,6 +265,8 @@ class Parser:
         left = self.conjunction()
         while True:
             t = self.accept("||")
+            if not t:
+                t = self.accept("or")
             if not t: return left
             left = self.mk("Binary", left, {"operator": "||", "left": left,
                                             "right": self.conjunction()}, op=t)
@@ -263,6 +275,8 @@ class Parser:
         left = self.comparison()
         while True:
             t = self.accept("&&")
+            if not t:
+                t = self.accept("and")
             if not t: return left
             left = self.mk("Binary", left, {"operator": "&&", "left": left,
                                             "right": self.comparison()}, op=t)
@@ -292,9 +306,10 @@ class Parser:
         return left
 
     def unary(self):
-        if self.cur.value in ("!", "-", "+"):
+        if self.cur.value in ("!", "not", "-", "+"):
             t = self.advance()
-            return self.mk("Unary", t, {"operator": t.value, "operand": self.unary()}, op=t)
+            op = "!" if t.value == "not" else t.value
+            return self.mk("Unary", t, {"operator": op, "operand": self.unary()}, op=t)
         return self.postfix()
 
     def postfix(self):

@@ -26,6 +26,8 @@ KEYWORDS = [
     "requires", "ensures", "true", "false",
     # HW3: явное объявление локальной переменной (var x: int = 0;)
     "var",
+    # Keywords for boolean operators (aliases)
+    "and", "or", "not",
 ]
 
 # Односимвольные разделители/скобки

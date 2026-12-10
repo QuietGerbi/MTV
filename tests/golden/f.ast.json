@@ -1,0 +1,114 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "f",
+      "params": [
+        {
+          "kind": "Parameter",
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "VarDecl",
+            "name": "a",
+            "type": "int",
+            "init": {
+              "kind": "Binary",
+              "operator": "*",
+              "left": {
+                "kind": "Int",
+                "value": 2
+              },
+              "right": {
+                "kind": "Int",
+                "value": 3
+              }
+            }
+          },
+          {
+            "kind": "VarDecl",
+            "name": "b",
+            "type": "int",
+            "init": {
+              "kind": "Binary",
+              "operator": "*",
+              "left": {
+                "kind": "Name",
+                "name": "a"
+              },
+              "right": {
+                "kind": "Int",
+                "value": 1
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Binary",
+              "operator": "+",
+              "left": {
+                "kind": "Binary",
+                "operator": "+",
+                "left": {
+                  "kind": "Name",
+                  "name": "x"
+                },
+                "right": {
+                  "kind": "Name",
+                  "name": "a"
+                }
+              },
+              "right": {
+                "kind": "Name",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "If",
+            "condition": {
+              "kind": "Binary",
+              "operator": ">",
+              "left": {
+                "kind": "Name",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Int",
+                "value": 0
+              }
+            },
+            "then": {
+              "kind": "Block",
+              "statements": []
+            },
+            "else": {
+              "kind": "Block",
+              "statements": []
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

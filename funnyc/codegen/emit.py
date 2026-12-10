@@ -76,10 +76,13 @@ class MethodEmitter:
     def emit(self):
         params = len(self.fn.params)
         # Zero-initialise every non-parameter slot so the verifier accepts the method.
+        # Arrays (int[]/bool[]) are initialised with empty ImmutableIntArray via ImmutableIntArray.of().
         for key, slot in self.slots.items():
             if slot >= params:
                 if abi.is_ref(self.slot_types[key]):
-                    self.add("aconst_null", "astore %d" % slot)
+                    self.add("iconst_0", "newarray int",
+                             "invokestatic ImmutableIntArray/of([I)LImmutableIntArray;",
+                             "astore %d" % slot)
                 else:
                     self.add("iconst_0", "istore %d" % slot)
         for inst in self.fn.instructions:
@@ -147,6 +150,22 @@ class MethodEmitter:
                      "checkcast %s" % abi.class_of(inst.dest.type_name))
         self.store(inst.dest)
 
+    def op_jarray_load(self, inst):
+        array, index = inst.args
+        self.load(array)
+        self.load(index)
+        # JVM raw array: int[] -> iaload, Object[] -> aaload
+        # Check the array type (first argument), not dest
+        arr_type = array.type_name
+        if arr_type == "int[]":
+            self.add("iaload")
+        else:
+            self.add("aaload")
+            # For nested arrays, checkcast to the element type
+            if arr_type.endswith("[]") and arr_type != "int[]":
+                self.add("checkcast %s" % abi.class_of(inst.dest.type_name))
+        self.store(inst.dest)
+
     def op_array_update(self, inst):
         array, index, value = inst.args
         cls = abi.class_of(array.type_name)
@@ -154,7 +173,7 @@ class MethodEmitter:
         self.load(array)
         self.load(index)
         self.load(value)
-        self.add("invokevirtual %s/update(I%s)L%s;" % (cls, arg, cls))
+        self.add("invokevirtual %s/with(I%s)L%s;" % (cls, arg, cls))
         self.store(inst.dest)
 
     def op_call(self, inst):

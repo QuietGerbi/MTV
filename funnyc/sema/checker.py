@@ -216,6 +216,8 @@ class Checker:
             self.check_vardecl(node)
         elif k == "Assign":
             self.check_assign(node)
+        elif k == "TupleAssign":
+            self.check_tuple_assign(node)
         else:  # pragma: no cover
             raise ValueError("unknown statement kind %r" % k)
 
@@ -305,6 +307,61 @@ class Checker:
         else:
             target.ann["type"] = ERROR
 
+    def check_tuple_assign(self, node):
+        targets = node.fields["targets"]
+        value = node.fields["value"]
+        # The value should be a Call node; get the function type from its callee
+        if value.kind != "Call":
+            self.error("E_TUPLE_ASSIGN", "кортежное присваивание ожидает вызов функции", value)
+            for t in targets:
+                t.ann["type"] = ERROR
+            return
+        callee = value.fields["function"]
+        callee_ty = self.expr(callee)  # This will be a Func type
+        callee_ty = prune(callee_ty)
+        if not isinstance(callee_ty, Func) or not callee_ty.returns or len(callee_ty.returns) != len(targets):
+            self.error("E_TUPLE_ASSIGN",
+                       f"кортежное присваивание: ожидалось {len(targets)} значений, функция возвращает {len(callee_ty.returns) if isinstance(callee_ty, Func) and callee_ty.returns else 0}",
+                       value)
+            for t in targets:
+                t.ann["type"] = ERROR
+            return
+        # Type-check the call arguments manually (without expr_Call to avoid E_CALL_RESULT for multi-return)
+        args = value.fields["arguments"]
+        opos = value.marks["op"]
+        arg_types = [self.expr(a) for a in args]
+        fname = callee.fields["name"] if callee.kind == "Name" else "выражения"
+        if len(args) != len(callee_ty.params):
+            self.error("E_ARG_COUNT",
+                       f"неверное число аргументов при вызове '{fname}': "
+                       f"ожидалось {len(callee_ty.params)}, передано {len(args)}", opos)
+        for i, (a, at, pt) in enumerate(zip(args, arg_types, callee_ty.params), 1):
+            if not unify(pt, at):
+                self.error("E_ARG_TYPE",
+                           f"аргумент {i} вызова '{fname}': ожидался {show(pt)}, получен {show(at)}", a)
+        # Annotate the call node with the array type (for IR lowering)
+        value.ann["type"] = Array(INT)
+        callee.ann["type"] = callee_ty
+        for a in args:
+            a.ann["type"] = a.ann.get("type", ERROR)
+        for i, (target, ret_ty) in enumerate(zip(targets, callee_ty.returns)):
+            name = target.fields["name"]
+            sym = self.symtab.lookup(name)
+            if sym is None:
+                sym = self.declare_var(name, "local", ret_ty, _pos(target))
+                sym.inferred, sym.origin = True, _pos(target)
+            elif sym.kind in ("function", "builtin"):
+                self.error("E_ASSIGN_TO_FUNCTION", f"'{name}' -- функция, ей нельзя присваивать", target)
+            elif sym.kind == "param":
+                self.error("E_ASSIGN_TO_PARAM",
+                           f"'{name}' -- параметр; параметры нельзя изменять", target)
+            elif not unify(sym.type, ret_ty):
+                self.error("E_TYPE_MISMATCH",
+                           f"в кортежном присваивании элемент {i}: нельзя присвоить {show(ret_ty)} в '{name}' типа {show(sym.type)}",
+                           target)
+            target.ann["symbol"] = sym.id if sym else 0
+            target.ann["type"] = ret_ty
+
     # ------------------------------------------------------------ expressions
     def expr(self, node):
         ty = getattr(self, "expr_" + node.kind)(node)
@@ -312,6 +369,12 @@ class Checker:
         return ty
 
     def expr_Int(self, node):
+        # Числовой литерал должен помещаться в int32 (JVM ldc/ldc_w -- 32 бита).
+        value = node.fields.get("value", 0)
+        if not (-2147483648 <= value <= 2147483647):
+            self.error("E_LITERAL_RANGE",
+                       "числовой литерал %d вне диапазона int32 [-2147483648, 2147483647]" % value,
+                       node)
         return INT
 
     def expr_Bool(self, node):

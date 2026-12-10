@@ -1,0 +1,126 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "fail",
+      "params": [],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "bool"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assert",
+            "expression": {
+              "kind": "Bool",
+              "value": false
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Bool",
+              "value": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "short_and",
+      "params": [],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "bool"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Binary",
+              "operator": "&&",
+              "left": {
+                "kind": "Bool",
+                "value": false
+              },
+              "right": {
+                "kind": "Call",
+                "function": {
+                  "kind": "Name",
+                  "name": "fail"
+                },
+                "arguments": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "short_or",
+      "params": [],
+      "returns": [
+        {
+          "kind": "Parameter",
+          "name": "r",
+          "type": "bool"
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Name",
+              "name": "r"
+            },
+            "value": {
+              "kind": "Binary",
+              "operator": "||",
+              "left": {
+                "kind": "Bool",
+                "value": true
+              },
+              "right": {
+                "kind": "Call",
+                "function": {
+                  "kind": "Name",
+                  "name": "fail"
+                },
+                "arguments": []
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

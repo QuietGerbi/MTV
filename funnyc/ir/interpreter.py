@@ -11,6 +11,20 @@ class FunctionRef:
         self.name, self.symbol = name, symbol
 
 
+def wrap32(value):
+    """Свернуть целое в диапазон int32 (как на JVM: переполнение по модулю 2**32)."""
+    value &= 0xFFFFFFFF
+    return value - 0x100000000 if value >= 0x80000000 else value
+
+
+def check_array_bounds(array, index):
+    """Проверить границы массива: отрицательный индекс или выход за пределы."""
+    if index < 0:
+        raise IRRuntimeError("индекс массива отрицательный: %d" % index)
+    if index >= len(array):
+        raise IRRuntimeError("индекс %d за пределами массива длины %d" % (index, len(array)))
+
+
 def execute(program, entry, arguments=(), max_steps=1000000):
     """Run an IR function with Python values and return its declared result(s)."""
     functions = {function.name: function for function in program.functions}
@@ -57,8 +71,8 @@ def _call(functions, function, arguments, steps, max_steps):
                                      _get(inst.args[1], env))
         elif op == "unop":
             value = _get(inst.args[0], env)
-            if inst.operator == "-": value = -value
-            elif inst.operator == "+": value = +value
+            if inst.operator == "-": value = wrap32(-value)
+            elif inst.operator == "+": value = wrap32(+value)
             elif inst.operator == "!": value = not bool(value)
             else: raise IRRuntimeError("неизвестный унарный оператор %s" % inst.operator)
             env[inst.dest] = value
@@ -76,10 +90,12 @@ def _call(functions, function, arguments, steps, max_steps):
         elif op == "array_load":
             array = _get(inst.args[0], env)
             index = _get(inst.args[1], env)
+            check_array_bounds(array, index)
             env[inst.dest] = array[index]
         elif op == "array_update":
             array = list(_get(inst.args[0], env))
             index = _get(inst.args[1], env)
+            check_array_bounds(array, index)
             array[index] = _get(inst.args[2], env)
             env[inst.dest] = array
         elif op == "assert":
@@ -112,11 +128,11 @@ def _trunc_div(left, right):
 
 
 def _binary(op, left, right):
-    if op == "+": return left + right
-    if op == "-": return left - right
-    if op == "*": return left * right
-    if op == "/": return _trunc_div(left, right)
-    if op == "%": return left - _trunc_div(left, right) * right
+    if op == "+": return wrap32(left + right)
+    if op == "-": return wrap32(left - right)
+    if op == "*": return wrap32(left * right)
+    if op == "/": return wrap32(_trunc_div(left, right))
+    if op == "%": return wrap32(left - _trunc_div(left, right) * right)
     if op == "==": return left == right
     if op == "!=": return left != right
     if op == "<": return left < right

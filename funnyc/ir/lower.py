@@ -70,6 +70,13 @@ class FunctionLowerer:
             target = self.var(f["target"])
             value = self.expression(f["value"])
             self.emit("copy", target, (value,), node=node)
+        elif kind == "TupleAssign":
+            targets = [self.var(t) for t in f["targets"]]
+            value = self.expression(f["value"])
+            # value is a raw JVM int[] or Object[]; extract each element using jarray_load
+            for i, target in enumerate(targets):
+                index = Operand("const", i, type_name="int")
+                self.emit("jarray_load", target, (value, index), node=node)
         elif kind == "If":
             then_label, else_label = self.label(), self.label()
             done = self.label() if f["else"] is not None else else_label

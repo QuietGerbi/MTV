@@ -1,0 +1,356 @@
+[
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 1,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "fail",
+    "line": 1,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 1,
+    "column": 14
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 1,
+    "column": 15
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 1,
+    "column": 17
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 1,
+    "column": 25
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 1,
+    "column": 26
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 1,
+    "column": 27
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "bool",
+    "line": 1,
+    "column": 29
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 1,
+    "column": 33
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 1,
+    "column": 35
+  },
+  {
+    "type": "KW_ASSERT",
+    "lexeme": "assert",
+    "line": 2,
+    "column": 5
+  },
+  {
+    "type": "KW_FALSE",
+    "lexeme": "false",
+    "line": 2,
+    "column": 12
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 2,
+    "column": 17
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 3,
+    "column": 5
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 3,
+    "column": 7
+  },
+  {
+    "type": "KW_TRUE",
+    "lexeme": "true",
+    "line": 3,
+    "column": 9
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 3,
+    "column": 13
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 4,
+    "column": 1
+  },
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 6,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "short_and",
+    "line": 6,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 6,
+    "column": 19
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 6,
+    "column": 20
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 6,
+    "column": 22
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 6,
+    "column": 30
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 6,
+    "column": 31
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 6,
+    "column": 32
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "bool",
+    "line": 6,
+    "column": 34
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 6,
+    "column": 38
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 6,
+    "column": 40
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 7,
+    "column": 5
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 7,
+    "column": 7
+  },
+  {
+    "type": "KW_FALSE",
+    "lexeme": "false",
+    "line": 7,
+    "column": 9
+  },
+  {
+    "type": "ANDAND",
+    "lexeme": "&&",
+    "line": 7,
+    "column": 15
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "fail",
+    "line": 7,
+    "column": 18
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 7,
+    "column": 22
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 7,
+    "column": 23
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 7,
+    "column": 24
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 8,
+    "column": 1
+  },
+  {
+    "type": "KW_FUNCTION",
+    "lexeme": "function",
+    "line": 10,
+    "column": 1
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "short_or",
+    "line": 10,
+    "column": 10
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 10,
+    "column": 18
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 10,
+    "column": 19
+  },
+  {
+    "type": "KW_RETURNS",
+    "lexeme": "returns",
+    "line": 10,
+    "column": 21
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 10,
+    "column": 29
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 10,
+    "column": 30
+  },
+  {
+    "type": "COLON",
+    "lexeme": ":",
+    "line": 10,
+    "column": 31
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "bool",
+    "line": 10,
+    "column": 33
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 10,
+    "column": 37
+  },
+  {
+    "type": "LBRACE",
+    "lexeme": "{",
+    "line": 10,
+    "column": 39
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "r",
+    "line": 11,
+    "column": 5
+  },
+  {
+    "type": "ASSIGN",
+    "lexeme": "=",
+    "line": 11,
+    "column": 7
+  },
+  {
+    "type": "KW_TRUE",
+    "lexeme": "true",
+    "line": 11,
+    "column": 9
+  },
+  {
+    "type": "OROR",
+    "lexeme": "||",
+    "line": 11,
+    "column": 14
+  },
+  {
+    "type": "IDENT",
+    "lexeme": "fail",
+    "line": 11,
+    "column": 17
+  },
+  {
+    "type": "LPAREN",
+    "lexeme": "(",
+    "line": 11,
+    "column": 21
+  },
+  {
+    "type": "RPAREN",
+    "lexeme": ")",
+    "line": 11,
+    "column": 22
+  },
+  {
+    "type": "SEMI",
+    "lexeme": ";",
+    "line": 11,
+    "column": 23
+  },
+  {
+    "type": "RBRACE",
+    "lexeme": "}",
+    "line": 12,
+    "column": 1
+  }
+]

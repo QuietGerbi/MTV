@@ -39,7 +39,7 @@ class Instruction:
     def has_side_effect(self):
         # Calls and checks are observable. Array accesses/updates and integer
         # division can trap, even when their result is unused.
-        return self.opcode in ("call", "assert", "array_load", "array_update") or (
+        return self.opcode in ("call", "assert", "array_load", "array_update", "jarray_load") or (
             self.opcode == "binop" and self.operator in ("/", "%"))
 
     def to_dict(self):

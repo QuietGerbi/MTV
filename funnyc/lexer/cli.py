@@ -74,11 +74,11 @@ def cmd_tokenize(args):
     tokens, errors = tokenize(res.min_dfa, text)
     print("\n=== Токены ===")
     for t in tokens:
-        print(t)
+        print("%s:%d:%d: %s %r" % (args.file, t.line, t.column, t.type, t.lexeme))
     if errors:
         print("\n=== Ошибки (символ вне покрытия / вне алфавита) ===")
-        for pos, ch in errors:
-            print("позиция %d: %r" % (pos, ch))
+        for line, column, ch in errors:
+            print("%s:%d:%d: %r" % (args.file, line, column, ch))
     return res
 
 
